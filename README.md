@@ -107,4 +107,23 @@ Proyek ini sudah dikonfigurasi menggunakan **SQLite (Zero-Config)** sehingga sia
 {
   "jumlah_bayar": 250000
 }
+
+### Contoh Menambahkan Meja Billiard Baru
+
+**Endpoint:** `POST /api/meja`  
+**Headers:** `Content-Type: application/json` | `Accept: application/json`
+
+#### Request Body (JSON)
+```json
+{
+  "kode_meja": "REG-05",
+  "nama_meja": "Meja Regular 05 (Lantai 2)",
+  "tipe_meja": "regular",
+  "fasilitas": [
+    "Meja 9-Feet Standar",
+    "2 Stik House Cue",
+    "1 Set Bola Aramith Standard",
+    "Kapur Master Chalk"
+  ]
+}
 ```
