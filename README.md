@@ -108,25 +108,3 @@ Proyek ini sudah dikonfigurasi menggunakan **SQLite (Zero-Config)** sehingga sia
   "jumlah_bayar": 250000
 }
 ```
-
----
-
-## Panduan Pembagian Commit Git (Untuk Kedua Anggota)
-
-Agar riwayat kontribusi kedua anggota terekam di satu repository GitHub (`TUBES-PBO-A-Sistem-Billing-Billiard`):
-
-1. **Anggota 1 (Muhammad Faathir Madani):**
-   ```bash
-   git init
-   git branch -M main
-   git remote add origin https://github.com/madanifatir1-ship-it/TUBES-PBO-A-Sistem-Billing-Billiard.git
-   git add app/Enums app/Domain app/Exceptions tests composer.json artisan bootstrap config database routes .env.example .gitignore phpunit.xml
-   git commit -m "Feat(core): implementasi domain OOP, behavioral enums, custom exceptions, dan unit tests"
-   git push -u origin main
-   ```
-2. **Anggota 2 (Farid Zhahir Muttaqin) — setelah `git clone`:**
-   ```bash
-   git add app/Contracts app/Calculators app/Repositories app/Services app/Http app/Models app/Providers docs README.md
-   git commit -m "Feat(api): implementasi calculator interface, repository DI, REST controllers, dan diagram PlantUML"
-   git push origin main
-   ```
