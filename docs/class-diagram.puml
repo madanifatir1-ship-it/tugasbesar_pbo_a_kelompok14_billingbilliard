@@ -1,0 +1,223 @@
+@startuml
+title Class Diagram - BreakShot Billiard Billing API (Praktikum PBO Kelas A)
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+package "App\Enums" {
+    enum TipeMejaEnum <<enumeration>> {
+        REGULAR = 'regular'
+        VIP = 'vip'
+        TOURNAMENT = 'tournament'
+        + tarifPerJam(): int
+        + minimalMenit(): int
+        + fasilitas(): array
+        + hitungTarifDasar(durasiMenit: int): int
+        + buatStrategiTarif(): AbstractTarifMeja
+    }
+
+    enum StatusMejaEnum <<enumeration>> {
+        TERSEDIA = 'tersedia'
+        DIGUNAKAN = 'digunakan'
+        BOOKING = 'booking'
+        MAINTENANCE = 'maintenance'
+        + bisaDipakai(): bool
+        + deskripsi(): string
+    }
+
+    enum StatusSesiEnum <<enumeration>> {
+        AKTIF = 'aktif'
+        SELESAI = 'selesai'
+        DIBATALKAN = 'dibatalkan'
+        + isSelesai(): bool
+        + bisaDitambahItem(): bool
+    }
+}
+
+package "App\Domain\Tarif" {
+    abstract class AbstractTarifMeja <<abstract>> {
+        # tipeMeja: TipeMejaEnum
+        # persenDiskonMember: float
+        + getTipeMeja(): TipeMejaEnum
+        + getPersenDiskonMember(): float
+        + {abstract} hitungBiayaTambahan(durasiMenit: int): int
+        + {abstract} getNamaPaketTarif(): string
+        + hitungTotalTarifSewa(durasiMenit: int, isMember: bool): array
+    }
+
+    class TarifMejaRegular {
+        + hitungBiayaTambahan(durasiMenit: int): int
+        + getNamaPaketTarif(): string
+    }
+
+    class TarifMejaVip {
+        - BIAYA_PRIVAT_ROOM_PER_JAM: int = 15000
+        + hitungBiayaTambahan(durasiMenit: int): int
+        + getNamaPaketTarif(): string
+    }
+
+    class TarifMejaTournament {
+        - BIAYA_PERAWATAN_KAIN_SIMONIS: int = 20000
+        + hitungBiayaTambahan(durasiMenit: int): int
+        + getNamaPaketTarif(): string
+    }
+
+    AbstractTarifMeja <|-- TarifMejaRegular
+    AbstractTarifMeja <|-- TarifMejaVip
+    AbstractTarifMeja <|-- TarifMejaTournament
+}
+
+package "App\Domain\Billing" {
+    class SesiBillingEntity {
+        - items: ItemTambahanBilling[]
+        - kodeSesi: string
+        - kodeMeja: string
+        - tipeMeja: TipeMejaEnum
+        - namaPelanggan: string
+        - isMember: bool
+        - durasiMenit: int
+        - status: StatusSesiEnum
+        + tambahItem(namaItem: string, kategori: string, hargaSatuan: int, jumlah: int): ItemTambahanBilling
+        + getItems(): ItemTambahanBilling[]
+        + hitungTotalItemTambahan(): int
+        + hapusSemuaItem(): void
+        + tandaiSelesai(): void
+    }
+
+    class ItemTambahanBilling {
+        - namaItem: string
+        - kategori: string
+        - hargaSatuan: int
+        - jumlah: int
+        + hitungSubtotal(): int
+        + toArray(): array
+    }
+
+    SesiBillingEntity "1" *-- "0..*" ItemTambahanBilling : composition
+}
+
+package "App\Contracts & Calculators" {
+    interface BillingCalculatorInterface <<interface>> {
+        + hitungTagihan(strategiTarif: AbstractTarifMeja, durasiMenit: int, totalItemTambahan: int, isMember: bool): array
+        + getNamaMetodePerhitungan(): string
+    }
+
+    class HourlyBillingCalculator {
+        - PAJAK_HIBURAN_PERSEN: float = 10.0
+        + hitungTagihan(...): array
+        + getNamaMetodePerhitungan(): string
+    }
+
+    class PackageBillingCalculator {
+        - PAJAK_HIBURAN_PERSEN: float = 10.0
+        + hitungTagihan(...): array
+        + getNamaMetodePerhitungan(): string
+    }
+
+    BillingCalculatorInterface <|.. HourlyBillingCalculator
+    BillingCalculatorInterface <|.. PackageBillingCalculator
+}
+
+package "App\Repositories" {
+    interface MejaBilliardRepositoryInterface <<interface>> {
+        + semuaMeja(status: ?StatusMejaEnum): Collection
+        + cariBerdasarkanKode(kodeMeja: string): ?MejaBilliard
+        + simpanMeja(data: array): MejaBilliard
+        + perbaruiStatus(kodeMeja: string, statusBaru: StatusMejaEnum): MejaBilliard
+    }
+
+    interface SesiBillingRepositoryInterface <<interface>> {
+        + semuaSesi(status: ?StatusSesiEnum): Collection
+        + cariBerdasarkanKodeSesi(kodeSesi: string): ?SesiBilling
+        + cariSesiAktifPadaMeja(kodeMeja: string): ?SesiBilling
+        + buatSesiBaru(data: array): SesiBilling
+        + tambahItemKeSesi(sesi: SesiBilling, item: ItemTambahanBilling): SesiBilling
+        + selesaikanSesi(sesi: SesiBilling, dataCheckout: array): SesiBilling
+    }
+
+    class EloquentMejaRepository
+    class InMemoryMejaRepository
+    class EloquentSesiBillingRepository
+    class InMemorySesiBillingRepository
+
+    MejaBilliardRepositoryInterface <|.. EloquentMejaRepository
+    MejaBilliardRepositoryInterface <|.. InMemoryMejaRepository
+    SesiBillingRepositoryInterface <|.. EloquentSesiBillingRepository
+    SesiBillingRepositoryInterface <|.. InMemorySesiBillingRepository
+}
+
+package "App\Exceptions" {
+    abstract class BilliardDomainException <<exception>> {
+        # errorType: string
+        # httpStatus: int
+        # details: array
+        + toArray(): array
+    }
+
+    class MejaTidakTersediaException <<exception>> {
+        + kodeMeja: string
+        + statusSaatIni: string
+        + waktuTersediaBerikutnya: string
+    }
+
+    class SesiBillingSudahSelesaiException <<exception>> {
+        + kodeSesi: string
+        + statusSesi: string
+        + waktuSelesai: string
+    }
+
+    class PembayaranKurangException <<exception>> {
+        + kodeSesi: string
+        + totalTagihan: int
+        + jumlahBayar: int
+        + kekurangan: int
+    }
+
+    class DurasiBillingTidakValidException <<exception>> {
+        + durasiDiminta: int
+        + minimalDurasi: int
+        + tipeMeja: string
+    }
+
+    BilliardDomainException <|-- MejaTidakTersediaException
+    BilliardDomainException <|-- SesiBillingSudahSelesaiException
+    BilliardDomainException <|-- PembayaranKurangException
+    BilliardDomainException <|-- DurasiBillingTidakValidException
+}
+
+package "App\Services & Controllers" {
+    class MejaBilliardService {
+        - mejaRepository: MejaBilliardRepositoryInterface
+        + daftarSemuaMeja(filterStatus: ?string): Collection
+        + tambahMejaBaru(payload: array): array
+        + ubahStatusMeja(kodeMeja: string, statusBaru: string): array
+    }
+
+    class BillingService {
+        - mejaRepository: MejaBilliardRepositoryInterface
+        - sesiRepository: SesiBillingRepositoryInterface
+        - defaultCalculator: BillingCalculatorInterface
+        + mulaiSesi(payload: array): array
+        + tambahItemTambahan(kodeSesi: string, payload: array): array
+        + checkoutSesi(kodeSesi: string, jumlahBayar: int, overrideModeTarif: ?string): array
+        + ringkasanLaporan(): array
+    }
+
+    class MejaBilliardController
+    class SesiBillingController
+    class LaporanBillingController
+
+    MejaBilliardController --> MejaBilliardService
+    SesiBillingController --> BillingService
+    LaporanBillingController --> BillingService
+
+    MejaBilliardService --> MejaBilliardRepositoryInterface
+    BillingService --> MejaBilliardRepositoryInterface
+    BillingService --> SesiBillingRepositoryInterface
+    BillingService --> BillingCalculatorInterface
+    BillingService ..> SesiBillingEntity : uses
+    BillingService ..> BilliardDomainException : throws
+}
+
+@enduml
