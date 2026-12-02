@@ -107,6 +107,7 @@ Proyek ini sudah dikonfigurasi menggunakan **SQLite (Zero-Config)** sehingga sia
 {
   "jumlah_bayar": 250000
 }
+```
 
 ### Contoh Menambahkan Meja Billiard Baru
 
@@ -126,4 +127,3 @@ Proyek ini sudah dikonfigurasi menggunakan **SQLite (Zero-Config)** sehingga sia
     "Kapur Master Chalk"
   ]
 }
-```
