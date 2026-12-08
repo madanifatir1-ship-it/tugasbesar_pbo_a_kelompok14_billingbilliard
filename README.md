@@ -172,13 +172,13 @@ Semua request memakai header `Accept: application/json`.
 
 ## ERD
 
-![ERD](docs/diagram/erd.png)
+![image/ERD PBO .png](<image/ERD PBO .png>)
 
 ---
 
 ## Class Diagram
 
-![Class Diagram](docs/diagram/class-diagram.png)
+![!\[Class Diagram\] (image/class diagram.jpeg)](<image/class diagram.jpeg>)
 
 ---
 
