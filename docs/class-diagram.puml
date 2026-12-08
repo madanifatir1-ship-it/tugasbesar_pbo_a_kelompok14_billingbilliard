@@ -1,10 +1,17 @@
 @startuml
 title Class Diagram - BreakShot Billiard Billing API (Praktikum PBO Kelas A)
 
+skinparam dpi 150
+scale max 3800 width
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 skinparam packageStyle rectangle
+skinparam nodesep 20
+skinparam ranksep 30
 
+' ==========================================
+' TINGKAT 1 (ATAS): ENUMS & DOMAIN ENTITIES
+' ==========================================
 package "App\Enums" {
     enum TipeMejaEnum <<enumeration>> {
         REGULAR = 'regular'
@@ -97,6 +104,36 @@ package "App\Domain\Billing" {
     SesiBillingEntity "1" *-- "0..*" ItemTambahanBilling : composition
 }
 
+' ==========================================
+' TINGKAT 2 (TENGAH): SERVICES, CONTROLLERS & CALCULATORS
+' ==========================================
+package "App\Services & Controllers" {
+    class MejaBilliardService {
+        - mejaRepository: MejaBilliardRepositoryInterface
+        + daftarSemuaMeja(filterStatus: ?string): Collection
+        + tambahMejaBaru(payload: array): array
+        + ubahStatusMeja(kodeMeja: string, statusBaru: string): array
+    }
+
+    class BillingService {
+        - mejaRepository: MejaBilliardRepositoryInterface
+        - sesiRepository: SesiBillingRepositoryInterface
+        - defaultCalculator: BillingCalculatorInterface
+        + mulaiSesi(payload: array): array
+        + tambahItemTambahan(kodeSesi: string, payload: array): array
+        + checkoutSesi(kodeSesi: string, jumlahBayar: int, overrideModeTarif: ?string): array
+        + ringkasanLaporan(): array
+    }
+
+    class MejaBilliardController
+    class SesiBillingController
+    class LaporanBillingController
+
+    MejaBilliardController --> MejaBilliardService
+    SesiBillingController --> BillingService
+    LaporanBillingController --> BillingService
+}
+
 package "App\Contracts & Calculators" {
     interface BillingCalculatorInterface <<interface>> {
         + hitungTagihan(strategiTarif: AbstractTarifMeja, durasiMenit: int, totalItemTambahan: int, isMember: bool): array
@@ -119,6 +156,9 @@ package "App\Contracts & Calculators" {
     BillingCalculatorInterface <|.. PackageBillingCalculator
 }
 
+' ==========================================
+' TINGKAT 3 (BAWAH): REPOSITORIES & EXCEPTIONS
+' ==========================================
 package "App\Repositories" {
     interface MejaBilliardRepositoryInterface <<interface>> {
         + semuaMeja(status: ?StatusMejaEnum): Collection
@@ -186,38 +226,23 @@ package "App\Exceptions" {
     BilliardDomainException <|-- DurasiBillingTidakValidException
 }
 
-package "App\Services & Controllers" {
-    class MejaBilliardService {
-        - mejaRepository: MejaBilliardRepositoryInterface
-        + daftarSemuaMeja(filterStatus: ?string): Collection
-        + tambahMejaBaru(payload: array): array
-        + ubahStatusMeja(kodeMeja: string, statusBaru: string): array
-    }
+' ==========================================
+' RELASI ANTAR LAYER & PENGUNCI POSISI GRID
+' ==========================================
+MejaBilliardService --> MejaBilliardRepositoryInterface
+BillingService --> MejaBilliardRepositoryInterface
+BillingService --> SesiBillingRepositoryInterface
+BillingService --> BillingCalculatorInterface
+BillingService ..> SesiBillingEntity : uses
+BillingService ..> BilliardDomainException : throws
 
-    class BillingService {
-        - mejaRepository: MejaBilliardRepositoryInterface
-        - sesiRepository: SesiBillingRepositoryInterface
-        - defaultCalculator: BillingCalculatorInterface
-        + mulaiSesi(payload: array): array
-        + tambahItemTambahan(kodeSesi: string, payload: array): array
-        + checkoutSesi(kodeSesi: string, jumlahBayar: int, overrideModeTarif: ?string): array
-        + ringkasanLaporan(): array
-    }
+' Paksa susunan menjadi 2 tingkat melebar (pas rasio PPT 16:9)
+TipeMejaEnum -[hidden]right-> AbstractTarifMeja
+TarifMejaTournament -[hidden]right-> SesiBillingEntity
+ItemTambahanBilling -[hidden]right-> BillingCalculatorInterface
 
-    class MejaBilliardController
-    class SesiBillingController
-    class LaporanBillingController
-
-    MejaBilliardController --> MejaBilliardService
-    SesiBillingController --> BillingService
-    LaporanBillingController --> BillingService
-
-    MejaBilliardService --> MejaBilliardRepositoryInterface
-    BillingService --> MejaBilliardRepositoryInterface
-    BillingService --> SesiBillingRepositoryInterface
-    BillingService --> BillingCalculatorInterface
-    BillingService ..> SesiBillingEntity : uses
-    BillingService ..> BilliardDomainException : throws
-}
+StatusSesiEnum -[hidden]down-> MejaBilliardService
+BillingService -[hidden]right-> MejaBilliardRepositoryInterface
+EloquentSesiBillingRepository -[hidden]right-> BilliardDomainException
 
 @enduml
