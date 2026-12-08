@@ -1,0 +1,16 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "BreakShot Local",
+  "dateExported": "2026-12-08T03:05:00.000Z",
+  "version": "1.0",
+  "variables": [
+    {
+      "name": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "name": "kode_sesi",
+      "value": "SESI-20261202-0002"
+    }
+  ]
+}

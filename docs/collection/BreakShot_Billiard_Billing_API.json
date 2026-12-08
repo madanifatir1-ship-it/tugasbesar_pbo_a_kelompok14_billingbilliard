@@ -1,0 +1,244 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "BreakShot Billiard Billing API",
+  "dateExported": "2026-12-08T03:05:00.000Z",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "1. GET Daftar Semua Meja",
+      "url": "{{base_url}}/meja",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "2. GET Detail Meja (VIP-01)",
+      "url": "{{base_url}}/meja/VIP-01",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "3. POST Tambah Meja Baru",
+      "url": "{{base_url}}/meja",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"kode_meja\": \"VIP-02\",\n  \"nama_meja\": \"VIP Private Room 02\",\n  \"tipe_meja\": \"vip\",\n  \"catatan\": \"Meja baru lantai 2\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "4. PATCH Update Status Meja",
+      "url": "{{base_url}}/meja/REG-04/status",
+      "method": "PATCH",
+      "sortNum": 40000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"tersedia\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "5. GET Daftar Semua Sesi",
+      "url": "{{base_url}}/sesi",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "6. GET Detail Sesi Billing",
+      "url": "{{base_url}}/sesi/{{kode_sesi}}",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0007-4000-8000-000000000007",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "7. POST Mulai Sesi Billing Baru",
+      "url": "{{base_url}}/sesi/mulai",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"kode_meja\": \"VIP-01\",\n  \"nama_pelanggan\": \"Muhammad Faathir Madani\",\n  \"no_hp\": \"081234567890\",\n  \"is_member\": true,\n  \"mode_tarif\": \"hourly\",\n  \"durasi_menit\": 60\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0008-4000-8000-000000000008",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "8. POST Tambah Item ke Sesi",
+      "url": "{{base_url}}/sesi/{{kode_sesi}}/item",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nama_item\": \"Sewa Stik Carbon Cue\",\n  \"kategori\": \"stik_sewa\",\n  \"harga_satuan\": 25000,\n  \"jumlah\": 1\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0009-4000-8000-000000000009",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "9. POST Checkout & Bayar Sesi",
+      "url": "{{base_url}}/sesi/{{kode_sesi}}/checkout",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"jumlah_bayar\": 150000,\n  \"mode_tarif\": \"hourly\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0010-4000-8000-000000000010",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "10. GET Laporan Ringkasan",
+      "url": "{{base_url}}/laporan/ringkasan",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-08T03:05:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    }
+  ]
+}
