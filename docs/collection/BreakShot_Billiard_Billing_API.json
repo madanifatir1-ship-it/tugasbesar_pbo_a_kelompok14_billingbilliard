@@ -1,7 +1,7 @@
 {
   "client": "Thunder Client",
   "collectionName": "BreakShot Billiard Billing API",
-  "dateExported": "2026-12-08T03:05:00.000Z",
+  "dateExported": "2026-12-09T03:06:00.000Z",
   "version": "1.1",
   "folders": [],
   "requests": [
@@ -14,7 +14,7 @@
       "method": "GET",
       "sortNum": 10000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -33,7 +33,7 @@
       "method": "GET",
       "sortNum": 20000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -52,7 +52,7 @@
       "method": "POST",
       "sortNum": 30000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -80,7 +80,7 @@
       "method": "PATCH",
       "sortNum": 40000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -108,7 +108,7 @@
       "method": "GET",
       "sortNum": 50000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -127,7 +127,7 @@
       "method": "GET",
       "sortNum": 60000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -141,12 +141,12 @@
       "_id": "a1b2c3d4-0007-4000-8000-000000000007",
       "colId": "breakshot-col-0014",
       "containerId": "",
-      "name": "7. POST Mulai Sesi Billing Baru",
+      "name": "7. POST Mulai Sesi Billing Baru (Arkan - Tournament)",
       "url": "{{base_url}}/sesi/mulai",
       "method": "POST",
       "sortNum": 70000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -160,7 +160,7 @@
       "params": [],
       "body": {
         "type": "json",
-        "raw": "{\n  \"kode_meja\": \"VIP-01\",\n  \"nama_pelanggan\": \"Muhammad Faathir Madani\",\n  \"no_hp\": \"081234567890\",\n  \"is_member\": true,\n  \"mode_tarif\": \"hourly\",\n  \"durasi_menit\": 60\n}",
+        "raw": "{\n  \"kode_meja\": \"MATCH-01\",\n  \"nama_pelanggan\": \"Arkan Abdul Hafizh\",\n  \"no_hp\": \"081234567890\",\n  \"is_member\": true,\n  \"mode_tarif\": \"hourly\",\n  \"durasi_menit\": 120\n}",
         "form": []
       },
       "tests": []
@@ -174,7 +174,7 @@
       "method": "POST",
       "sortNum": 80000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -202,7 +202,7 @@
       "method": "POST",
       "sortNum": 90000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -216,7 +216,7 @@
       "params": [],
       "body": {
         "type": "json",
-        "raw": "{\n  \"jumlah_bayar\": 150000,\n  \"mode_tarif\": \"hourly\"\n}",
+        "raw": "{\n  \"jumlah_bayar\": 300000,\n  \"mode_tarif\": \"hourly\"\n}",
         "form": []
       },
       "tests": []
@@ -230,7 +230,7 @@
       "method": "GET",
       "sortNum": 100000,
       "created": "2026-12-08T03:05:00.000Z",
-      "modified": "2026-12-08T03:05:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
       "headers": [
         {
           "name": "Accept",
@@ -238,6 +238,34 @@
         }
       ],
       "params": [],
+      "tests": []
+    },
+    {
+      "_id": "a1b2c3d4-0011-4000-8000-000000000011",
+      "colId": "breakshot-col-0014",
+      "containerId": "",
+      "name": "11. POST Uji Coba Error (Meja Penuh / Dipakai)",
+      "url": "{{base_url}}/sesi/mulai",
+      "method": "POST",
+      "sortNum": 110000,
+      "created": "2026-12-09T03:06:00.000Z",
+      "modified": "2026-12-09T03:06:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"kode_meja\": \"REG-02\",\n  \"nama_pelanggan\": \"Budi Santoso\",\n  \"no_hp\": \"081299887766\",\n  \"is_member\": false,\n  \"mode_tarif\": \"hourly\",\n  \"durasi_menit\": 60\n}",
+        "form": []
+      },
       "tests": []
     }
   ]

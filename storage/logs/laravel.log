@@ -388,3 +388,30 @@
 #52 C:/SEMESTER 3/PRAK PBO/TUBES-PBO-A-Sistem-Billing-Billiard/Tubes-PBO-A-Sistem-Billing-Billiard/artisan(14): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
 #53 {main}
 "} 
+[2026-12-09 09:54:53] local.ERROR: Command "migrate:artisan" is not defined.
+
+Did you mean one of these?
+    migrate
+    migrate:fresh
+    migrate:install
+    migrate:refresh
+    migrate:reset
+    migrate:rollback
+    migrate:status {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"migrate:artisan\" is not defined.
+
+Did you mean one of these?
+    migrate
+    migrate:fresh
+    migrate:install
+    migrate:refresh
+    migrate:reset
+    migrate:rollback
+    migrate:status at C:/SEMESTER 3/PRAK PBO/TUBES-PBO-A-Sistem-Billing-Billiard/tugasbesar_pbo_a_kelompok14_billingbilliard/vendor/symfony/console/Application.php:760)
+[stacktrace]
+#0 C:/SEMESTER 3/PRAK PBO/TUBES-PBO-A-Sistem-Billing-Billiard/tugasbesar_pbo_a_kelompok14_billingbilliard/vendor/symfony/console/Application.php(299): Symfony/Component/Console/Application->find('migrate:artisan')
+#1 C:/SEMESTER 3/PRAK PBO/TUBES-PBO-A-Sistem-Billing-Billiard/tugasbesar_pbo_a_kelompok14_billingbilliard/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/SEMESTER 3/PRAK PBO/TUBES-PBO-A-Sistem-Billing-Billiard/tugasbesar_pbo_a_kelompok14_billingbilliard/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/SEMESTER 3/PRAK PBO/TUBES-PBO-A-Sistem-Billing-Billiard/tugasbesar_pbo_a_kelompok14_billingbilliard/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/SEMESTER 3/PRAK PBO/TUBES-PBO-A-Sistem-Billing-Billiard/tugasbesar_pbo_a_kelompok14_billingbilliard/artisan(14): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 
